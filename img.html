@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+<style>
+    div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }     
+
+    #last {
+        display: flex;
+        justify-content: end;
+        text-decoration: none;
+    }
+    
+</style>
+
+</head>
+<body>
+    
+    <div>
+    <img src="images/5.gif" name="picture" />
+    </div>
+    <br />
+    <a id="last" href="#">След фото</a>
+    <a id="first"  href="#">Назад</a>
+    <script type="text/javascript">
+        var locations = new Array("images/1.gif", "images/2.gif",
+            "images/3.gif", "images/4.gif");
+        var currentImage = 0;
+
+        let a = document.querySelector("#last");
+        a.addEventListener("click", function() {
+            currentImage++;
+            if (currentImage == locations.length) 
+                currentImage = 0;                
+            document.images["picture"].src = locations[currentImage];
+            return false;
+        })
+
+        let b = document.querySelector("#first");
+        b.addEventListener("click", function() {
+        if(currentImage > 0)
+        {
+            currentImage--;
+        }
+        else {
+            
+        }
+            if (currentImage == locations.length) 
+                currentImage = 0;                
+            document.images["picture"].src = locations[currentImage];
+            return false;
+        })
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
